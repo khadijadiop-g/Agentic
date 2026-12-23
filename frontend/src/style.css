@@ -35,3 +35,6 @@ tbody tr:hover { background: #f7fbfa; }
 
 .succes { background: #dcfce7; color: #166534; }
 .erreur { background: #fee2e2; color: #991b1b; }
+nav { display: flex; gap: 8px; margin-top: 16px; }
+.connexion { max-width: 420px; }
+.connexion form { grid-template-columns: 1fr; }
