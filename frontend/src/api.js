@@ -1,10 +1,16 @@
-export async function api(chemin, userId, body) {
+export async function api(chemin, { token, method = 'GET', body } = {}) {
     const reponse = await fetch(`http://localhost:3001/api${chemin}`, {
-        method: body ? 'POST' : 'GET',
-        headers: { 'x-user-id': userId, 'Content-Type': 'application/json' },
+        method,
+        headers: {
+            'Content-Type': 'application/json',
+            ...(token && { Authorization: `Bearer ${token}` }),
+        },
         body: body && JSON.stringify(body),
     });
+    if (reponse.status === 204) return null;
     const data = await reponse.json();
-    if (!reponse.ok) throw new Error(`${reponse.status} : ${data.message}`);
+    if (!reponse.ok) {
+        throw Object.assign(new Error(`${reponse.status} : ${data.message}`), { status: reponse.status });
+    }
     return data;
 }
