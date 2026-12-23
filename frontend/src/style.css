@@ -1,0 +1,77 @@
+body {
+    font-family: system-ui, sans-serif;
+    background: #f5f6f8;
+    margin: 0;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.kpis {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kpis div,
+form,
+.tableau {
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.kpis div {
+    flex: 1;
+}
+
+.kpis strong {
+    display: block;
+    font-size: 1.4rem;
+}
+
+form,
+.tableau {
+    margin-top: 16px;
+}
+
+.tableau {
+    overflow-x: auto;
+}
+
+input,
+select,
+button {
+    padding: 8px;
+    margin: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.succes {
+    color: green;
+}
+
+.erreur {
+    color: #c0392b;
+}
